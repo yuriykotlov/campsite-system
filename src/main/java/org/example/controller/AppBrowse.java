@@ -8,6 +8,8 @@ import org.example.AppState;
 import org.example.controller.model.*;
 import org.example.managers.*;
 import org.example.model.*;
+import org.example.util.ListHelper;
+import org.example.util.StringUtil;
 
 public class AppBrowse {
     @FXML private TreeView<Object> tree;
@@ -34,8 +36,9 @@ public class AppBrowse {
             }
         });
 
+        // On click item in tree event
         tree.getSelectionModel().selectedItemProperty().addListener(
-                (obs,
+                (value,
                  oldItem,
                  newItem
                 ) -> allowButtonUse(newItem == null ? null : newItem.getValue())
@@ -60,12 +63,7 @@ public class AppBrowse {
         if(item instanceof Campsite){
             Campsite campsite = (Campsite)item;
 
-            String facilitiesString = "";
-
-            for(String facility : campsite.getFacilities()){
-                facilitiesString += facility;
-            }
-
+            String facilitiesString = ListHelper.joinList(campsite.getFacilities());
             if(facilitiesString.isEmpty()) facilitiesString = "No facilities";
 
             addChildButton.setText("Add Camping Area");
@@ -89,16 +87,21 @@ public class AppBrowse {
 
         } else if(item instanceof Plot){
             Plot plot = (Plot)item;
+
+            String facilitiesString = ListHelper.joinList(plot.getFacilities());
+            if(facilitiesString.isEmpty()) facilitiesString = "No facilities";
+
             addChildButton.setText("Add Booking");
-            detailsTitle.setText(plot.getIdentifier() + " - " + plot.getType());
+            detailsTitle.setText(plot.getIdentifier());
             detailsText.setText(
                             "Id: " + plot.getId()
-                            + "\nType: " + plot.getType()
+                            + "\nType: " + StringUtil.plotTypeToString(plot.getType())
                             + "\n" + (plot.hasPower() ? "Has Power" : "Doesn't have Power")
                             + "\nBedrooms: " + plot.getBedroomCount()
                             + "\nBeds: " + plot.getBedCount()
                             + "\nSize: " + plot.getSizeSqM() + "m²"
                             + "\nCost per night: " + plot.getCostPerNight() + " euros"
+                            + "\nFacilities: " + facilitiesString
                             + "\nPending bookings: " + bookingService.getPendingBookings(plot).size()
             );
 
@@ -135,6 +138,7 @@ public class AppBrowse {
 
             for(CampingArea campingArea : campsite.getCampingAreas()){
                 TreeItem<Object> areaItem = new TreeItem<>(campingArea);
+                areaItem.setExpanded(true);
 
                 for(Plot plot : campingArea.getPlots()){
                     TreeItem<Object> plotItem = new TreeItem<>(plot);
@@ -162,7 +166,7 @@ public class AppBrowse {
         }
         if(item instanceof Plot){
             Plot plot = (Plot)item;
-            return plot.getIdentifier() + " (" + plot.getType() + ")";
+            return plot.getIdentifier() + " (" + StringUtil.plotTypeToString(plot.getType()) + ")";
         }
         if(item instanceof Booking){
             Booking booking = (Booking)item;

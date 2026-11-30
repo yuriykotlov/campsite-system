@@ -1,6 +1,6 @@
 package org.example.model;
 
-import org.example.util.StringChecker;
+import org.example.util.StringUtil;
 
 import java.io.Serializable;
 
@@ -10,9 +10,9 @@ public class ContactInformation  implements Serializable {
     String email;
 
     public ContactInformation(String address, String phoneNumber, String email){
-        this.address = StringChecker.resolveIfNullOrEmpty(address, "No address provided.");
-        this.phoneNumber = StringChecker.resolveIfNullOrEmpty(phoneNumber, "No phone number provided.");
-        this.email = StringChecker.resolveIfNullOrEmpty(email, "No email provided.");
+        this.address = StringUtil.resolveIfNullOrEmpty(address, "No address provided.");
+        this.phoneNumber = StringUtil.resolveIfNullOrEmpty(phoneNumber, "No phone number provided.");
+        this.email = StringUtil.resolveIfNullOrEmpty(email, "No email provided.");
     }
 
 /*
@@ -25,7 +25,7 @@ public class ContactInformation  implements Serializable {
         return address;
     }
     public void setAddress(String address){
-        if(StringChecker.notNullOrEmpty(address)){
+        if(StringUtil.notNullOrEmpty(address)){
             this.address = address;
         }
     }
@@ -34,7 +34,7 @@ public class ContactInformation  implements Serializable {
         return phoneNumber;
     }
     public void setPhoneNumber(String phoneNumber){
-        if(StringChecker.notNullOrEmpty(phoneNumber)) {
+        if(StringUtil.notNullOrEmpty(phoneNumber)) {
             this.phoneNumber = phoneNumber;
         }
     }
@@ -43,7 +43,7 @@ public class ContactInformation  implements Serializable {
         return email;
     }
     public void setEmail(String email){
-        if(StringChecker.notNullOrEmpty(email)) {
+        if(StringUtil.notNullOrEmpty(email)) {
             this.email = email;
         }
     }

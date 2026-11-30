@@ -1,7 +1,7 @@
 package org.example.model;
 
 import org.example.data_structures.LinkedList;
-import org.example.util.StringChecker;
+import org.example.util.StringUtil;
 
 import java.io.Serializable;
 
@@ -16,8 +16,8 @@ public class CampingArea  implements Serializable {
 
     public CampingArea(int id, String areaIdentifier, String description){
         this.id = id;
-        this.areaIdentifier = StringChecker.resolveIfNullOrEmpty(areaIdentifier, "Camping Area " + this.id);
-        this.description = StringChecker.resolveIfNullOrEmpty(description, "No description");
+        this.areaIdentifier = StringUtil.resolveIfNullOrEmpty(areaIdentifier, "Camping Area " + this.id);
+        this.description = StringUtil.resolveIfNullOrEmpty(description, "No description");
     }
 
 /*
@@ -33,7 +33,7 @@ public class CampingArea  implements Serializable {
         return areaIdentifier;
     }
     public void setAreaIdentifier(String areaIdentifier) {
-        if(StringChecker.notNullOrEmpty(areaIdentifier)){
+        if(StringUtil.notNullOrEmpty(areaIdentifier)){
             this.areaIdentifier = areaIdentifier;
         }
     }
@@ -42,7 +42,7 @@ public class CampingArea  implements Serializable {
         return description;
     }
     public void setDescription(String description) {
-        if(StringChecker.notNullOrEmpty(description)){
+        if(StringUtil.notNullOrEmpty(description)){
             this.description = description;
         }
     }

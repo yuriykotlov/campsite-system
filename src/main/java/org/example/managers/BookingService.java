@@ -2,7 +2,6 @@ package org.example.managers;
 
 import org.example.data_structures.LinkedList;
 import org.example.model.*;
-import org.example.util.StringChecker;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;

@@ -10,7 +10,8 @@ import org.example.AppState;
 import org.example.data_structures.*;
 import org.example.managers.*;
 import org.example.model.*;
-import org.example.util.StringChecker;
+import org.example.util.ListHelper;
+import org.example.util.StringUtil;
 
 public class AppAddCampsite {
     @FXML private TextField nameField;
@@ -53,7 +54,7 @@ public class AppAddCampsite {
         addressField.setText(campsiteEdited.getContactInformation().getAddress());
         phoneNumberField.setText(campsiteEdited.getContactInformation().getPhoneNumber());
         emailField.setText(campsiteEdited.getContactInformation().getEmail());
-        facilitiesField.setText(StringChecker.LinkedListToString(
+        facilitiesField.setText(StringUtil.linkedListToString(
                 campsiteEdited.getFacilities()
         ));
     }
@@ -74,10 +75,7 @@ public class AppAddCampsite {
             return;
         }
 
-        LinkedList<String> facilities = new LinkedList<>();
-        for(String facility : facilitiesField.getText().trim().split(",")){
-            facilities.add(facility);
-        }
+        LinkedList<String> facilities = ListHelper.parseList(facilitiesField.getText().trim());
 
         String name = nameField.getText().trim();
         String address = addressField.getText().trim();
