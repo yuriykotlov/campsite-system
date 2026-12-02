@@ -42,7 +42,7 @@ public class SmartFindService {
                     if (!bookingService.isPlotAvailable(plot, startDate, endDate)) continue;
                     if (!hasFacilities(campsite, plot, requiredFacilities)) continue;
 
-                    if (bestResult == null || plot.getCostPerNight() < bestResult.getPlot().getCostPerNight()) {
+                    if (bestResult == null || getBestMatch(campsite, plot, bestResult)) {
                         bestResult = new SmartFindResult(campsite, campingArea, plot);
                     }
                 }
@@ -55,6 +55,13 @@ public class SmartFindService {
     /*
         HELPERS
     */
+
+    private boolean getBestMatch(Campsite campsite, Plot plot, SmartFindResult bestResult){
+        if(plot.getCostPerNight() != bestResult.getPlot().getCostPerNight()){
+            return plot.getCostPerNight() < bestResult.getPlot().getCostPerNight();
+        }
+        return campsite.getStars() > bestResult.getCampsite().getStars();
+    }
 
     private boolean hasFacilities(Campsite campsite, Plot plot, LinkedList<String> requiredFacilities) {
         for (String facility : requiredFacilities) {
