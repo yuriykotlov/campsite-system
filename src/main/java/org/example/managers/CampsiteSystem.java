@@ -77,38 +77,6 @@ public class CampsiteSystem implements Serializable {
 
     public void removeCampsite(int targetCampsiteId){ campsites.remove(findCampsite(targetCampsiteId)); }
 
-    /* GUEST CRUD */
-
-    public Guest addGuest(String name, LocalDate dateOfBirth, String address, String phoneNumber, String email, String notes){
-        Guest guest = new Guest(getNextGuestId(), name, dateOfBirth, address, phoneNumber, email, notes);
-        guests.add(guest);
-
-        return guest;
-    }
-
-    // Update a single guest's information
-    public Guest updateGuest(
-            int targetGuestId,
-            String name, LocalDate dateOfBirth, String address, String phoneNumber, String email, String notes
-    ){
-        Guest guest = findGuest(targetGuestId);
-
-        if (guest != null) {
-            guest.setName(name);
-            guest.setDateOfBirth(dateOfBirth);
-            guest.setContactInformation(address, phoneNumber, email);
-            guest.setNotes(notes);
-        }
-
-        return guest;
-    }
-
-    public Guest findGuest(int targetGuestId){
-        return guests.find(guest -> guest.getId() == targetGuestId);
-    }
-
-    public void removeGuest(int targetGuestId){ guests.remove(findGuest(targetGuestId)); }
-
     /*
         SAVING FUNCTIONALITY
     */

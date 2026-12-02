@@ -7,6 +7,7 @@ import org.example.AppState;
 import org.example.controller.model.AppAddGuest;
 import org.example.managers.BookingService;
 import org.example.managers.CampsiteSystem;
+import org.example.managers.GuestService;
 import org.example.model.Booking;
 import org.example.model.ContactInformation;
 import org.example.model.Guest;
@@ -35,6 +36,7 @@ public class AppGuests {
 
     private final CampsiteSystem campsiteSystem = AppState.getSystem();
     private final BookingService bookingService = AppState.getBookingService();
+    private final GuestService guestService = AppState.getGuestService();
 
     @FXML
     private void initialize(){
@@ -130,7 +132,7 @@ public class AppGuests {
             }
         }
 
-        pendingTotalLabel.setText(pendingCount + "pending booking(s) total, €" + pendingCost);
+        pendingTotalLabel.setText(pendingCount + " pending booking(s) total, €" + pendingCost);
         pastTotalLabel.setText(pastCount + " pending booking(s), total €" + pastCost);
     }
 
@@ -148,7 +150,7 @@ public class AppGuests {
             return;
         }
 
-        Guest guest = campsiteSystem.findGuest(guestId);
+        Guest guest = guestService.findGuest(guestId);
         if(guest == null){
             new Alert(Alert.AlertType.ERROR, "No guest has ID " + guestId).showAndWait();
             return;

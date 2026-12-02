@@ -3,6 +3,7 @@ package org.example;
 import org.example.data_structures.LinkedList;
 import org.example.managers.BookingService;
 import org.example.managers.CampsiteSystem;
+import org.example.managers.GuestService;
 import org.example.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,6 +25,7 @@ public class BookingServiceTest {
 
     private CampsiteSystem system;
     private BookingService bookingService;
+    private GuestService guestService;
     private Campsite campsite;
     private CampingArea area;
     private Plot plot;
@@ -33,6 +35,7 @@ public class BookingServiceTest {
     public void setUp(){
         system = new CampsiteSystem();
         bookingService = new BookingService(system, TODAY);
+        guestService = new GuestService(system);
 
         campsite = system.addCampsite("Lakeside", 4, "1 Lake Road", "0123456", "info@lakeside.ie", new LinkedList<>());
         area = campsite.addCampingArea("Lake View Area 1", "By the water");
@@ -40,7 +43,7 @@ public class BookingServiceTest {
                 "Plot 1", PlotType.STATIC_MOBILE_HOME, true,
                 2, 2, 45, new LinkedList<>(), 50, ""
         );
-        guest = system.addGuest("Jane", LocalDate.of(1990, 1, 1), "Dublin", "0871234", "jane@mail.ie", "");
+        guest = guestService.addGuest("Jane", LocalDate.of(1990, 1, 1), "Dublin", "0871234", "jane@mail.ie", "");
     }
 
     // Preferences that this plot matches: any type, 2 guests, no other requirements

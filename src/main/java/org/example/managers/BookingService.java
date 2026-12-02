@@ -210,7 +210,7 @@ public class BookingService {
 
     // Get a list of all bookings made by a certain guest
     public LinkedList<Booking> bookingsForGuest(int guestId){
-        Guest guest = campsiteSystem.findGuest(guestId);
+        Guest guest = campsiteSystem.getGuests().find(thisGuest -> thisGuest.getId() == guestId);
 
         if(guest == null){
             return new LinkedList<>();

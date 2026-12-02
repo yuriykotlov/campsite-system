@@ -26,7 +26,9 @@ public class AppSmartFind {
     @FXML private TextField budgetField;
     @FXML private TextField facilitiesField;
     @FXML private Label resultLabel;
+
     @FXML private Label warningLabel;
+
     @FXML private Button findButton;
     @FXML private Button bookButton;
 
@@ -51,7 +53,7 @@ public class AppSmartFind {
         typeComboBox.getItems().add(null);
         typeComboBox.getItems().addAll(PlotType.values());
         typeComboBox.setConverter(new StringConverter<>() {
-            @Override public String toString(PlotType type){ return type == null ? "Any" : type.toString(); }
+            @Override public String toString(PlotType type){ return type == null ? "Any" : StringUtil.plotTypeToString(type); }
             @Override public PlotType fromString(String text){ return null; }
         });
         typeComboBox.setValue(null);

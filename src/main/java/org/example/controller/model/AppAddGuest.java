@@ -6,6 +6,7 @@ import javafx.scene.control.*;
 import org.example.App;
 import org.example.AppState;
 import org.example.managers.CampsiteSystem;
+import org.example.managers.GuestService;
 import org.example.model.ContactInformation;
 import org.example.model.Guest;
 
@@ -32,6 +33,7 @@ public class AppAddGuest {
     @FXML private Button cancelButton;
 
     private final CampsiteSystem campsiteSystem = AppState.getSystem();
+    private final GuestService guestService = AppState.getGuestService();
 
     private static Guest guestEdited = null;
 
@@ -84,9 +86,9 @@ public class AppAddGuest {
         String notes = notesArea.getText().trim();
 
         if(guestEdited == null){
-            campsiteSystem.addGuest(name, dateOfBirth, address, phone, email, notes);
+            guestService.addGuest(name, dateOfBirth, address, phone, email, notes);
         } else {
-            campsiteSystem.updateGuest(guestEdited.getId(), name, dateOfBirth, address, phone, email, notes);
+            guestService.updateGuest(guestEdited.getId(), name, dateOfBirth, address, phone, email, notes);
         }
 
         guestEdited = null;
