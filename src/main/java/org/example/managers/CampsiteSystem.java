@@ -51,15 +51,10 @@ public class CampsiteSystem implements Serializable {
     /* CAMPSITE CRUD */
 
     public Campsite addCampsite(String name, int stars, String address, String phoneNumber, String email, LinkedList<String> facilities){
-        totalCampsites++;
-
-        Campsite campsite = new Campsite(totalCampsites, name, stars, address, phoneNumber, email, facilities);
+        Campsite campsite = new Campsite(getNextCampsiteId(), name, stars, address, phoneNumber, email, facilities);
         campsites.add(campsite);
 
         return campsite;
-    }
-    public Campsite findCampsite(int targetCampsiteId){
-        return campsites.find(campsite -> campsite.getId() == targetCampsiteId);
     }
 
     // Update a single campsite
@@ -77,27 +72,25 @@ public class CampsiteSystem implements Serializable {
 
         return campsite;
     }
+    public Campsite findCampsite(int targetCampsiteId){
+        return campsites.find(campsite -> campsite.getId() == targetCampsiteId);
+    }
 
     public void removeCampsite(int targetCampsiteId){ campsites.remove(findCampsite(targetCampsiteId)); }
 
     /* GUEST CRUD */
 
-    public Guest addGuest(String name, LocalDate dateOfBirth, String address, String phoneNumber, String email){
-        totalGuests++;
-
-        Guest guest = new Guest(totalGuests, name, dateOfBirth, address, phoneNumber, email);
+    public Guest addGuest(String name, LocalDate dateOfBirth, String address, String phoneNumber, String email, String notes){
+        Guest guest = new Guest(getNextGuestId(), name, dateOfBirth, address, phoneNumber, email, notes);
         guests.add(guest);
 
         return guest;
-    }
-    public Guest findGuest(int targetGuestId){
-        return guests.find(guest -> guest.getId() == targetGuestId);
     }
 
     // Update a single guest's information
     public Guest updateGuest(
             int targetGuestId,
-            String name, LocalDate dateOfBirth, String address, String phoneNumber, String email
+            String name, LocalDate dateOfBirth, String address, String phoneNumber, String email, String notes
     ){
         Guest guest = findGuest(targetGuestId);
 
@@ -105,9 +98,14 @@ public class CampsiteSystem implements Serializable {
             guest.setName(name);
             guest.setDateOfBirth(dateOfBirth);
             guest.setContactInformation(address, phoneNumber, email);
+            guest.setNotes(notes);
         }
 
         return guest;
+    }
+
+    public Guest findGuest(int targetGuestId){
+        return guests.find(guest -> guest.getId() == targetGuestId);
     }
 
     public void removeGuest(int targetGuestId){ guests.remove(findGuest(targetGuestId)); }

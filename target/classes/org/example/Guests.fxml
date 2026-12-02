@@ -1,20 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ButtonBar?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.AppGuests">
-   <bottom>
-      <ButtonBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-        <buttons>
-            <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="296.0" text="Save" />
-            <Button mnemonicParsing="false" text="Load" />
-          <Button contentDisplay="CENTER" mnemonicParsing="false" text="Reset Data" translateX="-5.0" />
-        </buttons>
-      </ButtonBar>
-   </bottom>
-   <top>
-       <fx:include source="NavigationBar.fxml" />
-   </top>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controller.AppGuests">
+    <top>
+        <VBox>
+            <fx:include source="NavigationBar.fxml"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                <Label text="Guest ID:"/>
+                <TextField fx:id="guestIdField" prefWidth="80"/>
+                <Button fx:id="viewGuestButton" text="View" defaultButton="true"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button fx:id="addGuestButton" text="Add Guest"/>
+                <Button fx:id="editGuestButton" text="Edit Guest"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <ListView fx:id="guestList" prefWidth="220"/>
+    </left>
+
+    <center>
+        <VBox spacing="8">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <Label fx:id="guestDetailsLabel" wrapText="true"/>
+
+            <Label text="Pending bookings" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="pendingTable" prefHeight="200" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="pendingTotalLabel"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Button fx:id="cancelBookingButton" text="Cancel Selected Booking"/>
+            </HBox>
+
+            <Label text="Past bookings" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="pastTable" prefHeight="200" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="pastTotalLabel"/>
+        </VBox>
+    </center>
 </BorderPane>

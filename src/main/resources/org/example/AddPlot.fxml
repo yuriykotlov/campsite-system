@@ -83,7 +83,7 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="50.0" prefWidth="285.0">
                      <children>
-                        <Label alignment="CENTER_RIGHT" prefHeight="48.0" prefWidth="149.0" text="Cost Per Night:">
+                        <Label alignment="CENTER_RIGHT" prefHeight="48.0" prefWidth="149.0" text="€ Per Night:">
                            <padding>
                               <Insets right="15.0" />
                            </padding>

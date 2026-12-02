@@ -155,7 +155,7 @@
                <children>
                   <HBox alignment="CENTER" prefHeight="48.0" prefWidth="284.0">
                      <children>
-                        <Label alignment="CENTER" prefHeight="37.0" prefWidth="84.0" text="Min Budget (0 for none):" textAlignment="CENTER" wrapText="true" />
+                        <Label alignment="CENTER" prefHeight="37.0" prefWidth="84.0" text="Min Budget (€0 for none):" textAlignment="CENTER" wrapText="true" />
                         <Spinner fx:id="minBudgetSpinner" prefHeight="25.0" prefWidth="127.0" />
                      </children>
                      <opaqueInsets>

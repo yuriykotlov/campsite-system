@@ -11,13 +11,16 @@ public class Guest  implements Serializable {
     private String name;
     private LocalDate dateOfBirth;
     private ContactInformation contactInformation;
+    private String notes;
+
     private LinkedList<Booking> bookings = new LinkedList<>();
 
-    public Guest(int id, String name, LocalDate dateOfBirth, String address, String phoneNumber, String email){
+    public Guest(int id, String name, LocalDate dateOfBirth, String address, String phoneNumber, String email, String notes){
         this.id = id;
         this.name = name;
         this.dateOfBirth = dateOfBirth;
         this.contactInformation = new ContactInformation(address, phoneNumber, email);
+        this.notes = notes == null ? "No notes." : notes;
     }
 
 /*
@@ -51,6 +54,9 @@ public class Guest  implements Serializable {
     public void setContactInformation(String address, String phoneNumber, String email){
         contactInformation = new ContactInformation(address, phoneNumber, email);
     }
+
+    public String getNotes(){ return notes; }
+    public void setNotes(String notes){ this.notes = notes; }
 
     public LinkedList<Booking> getBookings(){
         return bookings;
