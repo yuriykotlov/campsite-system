@@ -41,8 +41,8 @@ public class ListHelper {
         String stringList = "";
 
         for(String item : list){
-            if(!stringList.isEmpty()) stringList += ",";
-            stringList += item;
+            if(!stringList.isEmpty()) stringList += ", ";
+            stringList += item.trim();
         }
 
         return stringList;

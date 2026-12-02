@@ -51,8 +51,6 @@ public class AppBrowse {
         allowButtonUse(null);
     }
 
-    // Depending on what tree element was pressed, enable the related buttons/change their text and
-    // also display info about the element selected
     private void allowButtonUse(Object item){
         addChildButton.setDisable(!(item instanceof Campsite || item instanceof CampingArea || item instanceof Plot));
         editButton.setDisable(!(item instanceof Campsite || item instanceof CampingArea || item instanceof Plot));
@@ -100,7 +98,7 @@ public class AppBrowse {
                             + "\nBedrooms: " + plot.getBedroomCount()
                             + "\nBeds: " + plot.getBedCount()
                             + "\nSize: " + plot.getSizeSqM() + "m²"
-                            + "\nCost per night: €" + plot.getCostPerNight()
+                            + "\nCost per night: " + plot.getCostPerNight() + " euros"
                             + "\nPending bookings: " + bookingService.getPendingBookings(plot).size()
             );
 
@@ -112,7 +110,7 @@ public class AppBrowse {
                             "Guest: " + booking.getGuest().getName()
                             + "\nDates Booked: " + booking.getStartDate() + " to " + booking.getEndDate()
                             + "\nNights: " + booking.getTotalNightsBooked()
-                            + "\nTotal Cost: €" + booking.getTotalBookedCost()
+                            + "\nTotal Cost: " + booking.getTotalBookedCost() + " euro"
                             + "\nStatus: " + (bookingService.isPending(booking) ? "Pending" : "Past")
             );
 

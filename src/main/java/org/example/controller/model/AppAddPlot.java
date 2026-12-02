@@ -46,7 +46,7 @@ public class AppAddPlot {
         bedroomCountSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 10, 0));
         bedCountSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 20, 0));
 
-        plotTypeComboBox.valueProperty().addListener((obs, oldType, newType) -> applyTypeRules());
+        plotTypeComboBox.valueProperty().addListener((value, oldType, newType) -> applyTypeRules());
 
         saveButton.setOnAction(event -> savePlot());
         cancelButton.setOnAction(event -> App.setRoot("Browse"));

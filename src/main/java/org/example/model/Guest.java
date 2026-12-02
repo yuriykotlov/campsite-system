@@ -1,7 +1,6 @@
 package org.example.model;
 
 import org.example.data_structures.LinkedList;
-import org.example.util.StringChecker;
 
 import java.io.Serializable;
 import java.time.LocalDate;
