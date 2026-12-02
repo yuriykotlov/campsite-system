@@ -8,6 +8,7 @@ import org.example.AppState;
 import org.example.controller.model.*;
 import org.example.managers.*;
 import org.example.model.*;
+import org.example.util.StringUtil;
 
 public class AppBrowse {
     @FXML private TreeView<Object> tree;
@@ -90,10 +91,10 @@ public class AppBrowse {
         } else if(item instanceof Plot){
             Plot plot = (Plot)item;
             addChildButton.setText("Add Booking");
-            detailsTitle.setText(plot.getIdentifier() + " - " + plot.getType());
+            detailsTitle.setText(plot.getIdentifier());
             detailsText.setText(
                             "Id: " + plot.getId()
-                            + "\nType: " + plot.getType()
+                            + "\nType: " + StringUtil.plotTypeToString(plot.getType())
                             + "\n" + (plot.hasPower() ? "Has Power" : "Doesn't have Power")
                             + "\nBedrooms: " + plot.getBedroomCount()
                             + "\nBeds: " + plot.getBedCount()
@@ -162,7 +163,7 @@ public class AppBrowse {
         }
         if(item instanceof Plot){
             Plot plot = (Plot)item;
-            return plot.getIdentifier() + " (" + plot.getType() + ")";
+            return plot.getIdentifier();
         }
         if(item instanceof Booking){
             Booking booking = (Booking)item;

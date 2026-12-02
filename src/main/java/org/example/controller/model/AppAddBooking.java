@@ -25,6 +25,7 @@ public class AppAddBooking {
     @FXML private Spinner<Integer> minBedroomsSpinner;
     @FXML private Spinner<Integer> minBedsSpinner;
     @FXML private Spinner<Integer> minBudgetSpinner;
+    @FXML private TextField facilitiesField;
 
     @FXML private Label warningLabel;
 
@@ -109,7 +110,8 @@ public class AppAddBooking {
                                     targetPlot.getSizeSqM(),
                                     targetPlot.getBedroomCount(),
                                     targetPlot.getBedCount(),
-                                    targetPlot.getCostPerNight()
+                                    targetPlot.getCostPerNight(),
+                                    targetPlot.getFacilities()
                             )
                         );
 
@@ -123,7 +125,8 @@ public class AppAddBooking {
                                     minSqMSpinner.getValue(),
                                     minBedroomsSpinner.getValue(),
                                     minBedsSpinner.getValue(),
-                                    minBudgetSpinner.getValue()
+                                    minBudgetSpinner.getValue(),
+                                    ListHelper.parseList(facilitiesField.getText().trim())
                             )
                         );
             }
@@ -141,10 +144,6 @@ public class AppAddBooking {
             return;
         }
 
-        new Alert(Alert.AlertType.INFORMATION,
-                "Booked plot " + booking.getPlot().getIdentifier()
-                        + " for " + guest.getName()
-                        + ". Your total is " + booking.getTotalBookedCost() + "euros").showAndWait();
         App.setRoot("Browse");
     }
 }

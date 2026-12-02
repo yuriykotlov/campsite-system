@@ -26,11 +26,10 @@ public class Plot implements Serializable {
     ){
         this.id = id;
         this.identifier = identifier;
-        this.type = Objects.requireNonNullElse(type, PlotType.EMPTY);
-        this.hasPower = type == PlotType.STATIC_MOBILE_HOME;
+        this.type = type;
 
         // Optional
-        this.hasPower = hasPower;
+        this.hasPower = hasPower || type == PlotType.STATIC_MOBILE_HOME;
         this.bedroomCount = bedroomCount;
         this.bedCount = bedCount;
         this.sizeSqM = sizeSqM;

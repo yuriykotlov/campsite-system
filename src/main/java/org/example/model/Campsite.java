@@ -100,4 +100,10 @@ public class Campsite  implements Serializable {
     }
 
     public void removeCampingArea(int targetAreaId){ campingAreas.remove(findCampingArea(targetAreaId)); }
+
+    // Used by AppBooking
+    @Override
+    public String toString() {
+        return name;
+    }
 }

@@ -33,7 +33,7 @@ public class LinkedList<T> implements Iterable<T>, Serializable {
 
     // Gets and returns a node by index.
     public T get(int index) {
-        if(index < 0 || index > size){
+        if(index < 0 || index >= size){
             throw new IndexOutOfBoundsException("The index supplied (" + index + ") is out of bounds.");
         }
 
@@ -46,9 +46,8 @@ public class LinkedList<T> implements Iterable<T>, Serializable {
     /*
        Finds and returns the first node that matches the supplied filter.
        Example:
-            filter = guest -> guest.getId() == id
-            filter.test(node.data), where node.data is now 'guest'
-            find returns Object T if the test returns true
+            Predicate<T> filter: guest -> guest.getId() == id
+            and in filter.test(VAR), VAR is going to be `guest` in this case.
     */
     public T find(Predicate<T> filter) {
         for(Node<T> node = head; node != null; node = node.next){

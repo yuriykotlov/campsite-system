@@ -84,9 +84,7 @@ public class AppAddGuest {
         String notes = notesArea.getText().trim();
 
         if(guestEdited == null){
-            Guest guest = campsiteSystem.addGuest(name, dateOfBirth, address, phone, email, notes);
-            new Alert(Alert.AlertType.INFORMATION,
-                    "Added " + guest.getName() + " with guest ID " + guest.getId() + ".").showAndWait();
+            campsiteSystem.addGuest(name, dateOfBirth, address, phone, email, notes);
         } else {
             campsiteSystem.updateGuest(guestEdited.getId(), name, dateOfBirth, address, phone, email, notes);
         }

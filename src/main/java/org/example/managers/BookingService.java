@@ -17,9 +17,11 @@ public class BookingService {
 
     /*
         UTIL
+
+        Some are public to share with SmartFindService as well
      */
 
-    private static void areDatesValid(LocalDate startDate, LocalDate endDate){
+    public static void areDatesValid(LocalDate startDate, LocalDate endDate){
         if(startDate == null || endDate == null){
             throw new IllegalArgumentException("startDate or endDate cannot be null");
         }
@@ -45,9 +47,9 @@ public class BookingService {
         return targetPlots;
     }
 
-    private boolean doPreferencesMatch(Plot plot, Preferences preferences, LocalDate startDate, LocalDate endDate){
+    public boolean doPreferencesMatch(Plot plot, Preferences preferences, LocalDate startDate, LocalDate endDate){
         if(preferences.getType() != null && preferences.getType() != plot.getType()) return false;
-        if(preferences.getNumberOfGuests() >= 1 && preferences.getNumberOfGuests() > plot.getBedCount()) return false;
+        if(plot.getBedCount() > 0 && preferences.getNumberOfGuests() > plot.getBedCount()) return false;
         if(preferences.hasPower() && !plot.hasPower()) return false;
         if(preferences.getMinSizeSqM() >= 1 && preferences.getMinSizeSqM() > plot.getSizeSqM()) return false;
         if(preferences.getMinBedrooms() >= 1 && preferences.getMinBedrooms() > plot.getBedroomCount()) return false;
@@ -143,7 +145,7 @@ public class BookingService {
             }
         }
 
-        return sortBookingsByStartDate(bookings);
+        return bookings;
     }
 
     // Get all pending bookings in a certain campsite
@@ -158,7 +160,7 @@ public class BookingService {
             }
         }
 
-        return sortBookingsByStartDate(bookings);
+        return bookings;
     }
 
     // Get a list of all pending bookings in a certain plot
@@ -171,7 +173,7 @@ public class BookingService {
             }
         }
 
-        return sortBookingsByStartDate(bookings);
+        return bookings;
     }
 
     // Get a list all bookings in the whole system

@@ -8,4 +8,5 @@ public class AppNavigation {
     @FXML private void showBrowse(){ App.setRoot("Browse"); }
     @FXML private void showBooking(){ App.setRoot("Booking"); }
     @FXML private void showGuests(){ App.setRoot("Guests"); }
+    @FXML private void showSmartFind(){ App.setRoot("SmartFind"); }
 }

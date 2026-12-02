@@ -68,4 +68,10 @@ public class Guest  implements Serializable {
     public void removeBooking(Booking booking) {
         bookings.remove(booking);
     }
+
+    // Custom toString for showing guest e.g. to choose when booking
+    @Override
+    public String toString(){
+        return "[" + id + "] " + name;
+    }
 }

@@ -15,8 +15,8 @@ import java.util.function.Function;
 */
 
 public class TableHelper {
-    public static <S> void addColumn(TableView<S> table, String title, Function<S, Object> value){
-        TableColumn<S, String> column = new TableColumn<>(title);
+    public static <T> void addColumn(TableView<T> table, String title, Function<T, Object> value){
+        TableColumn<T, String> column = new TableColumn<>(title);
         column.setCellValueFactory(
                 cell -> new SimpleStringProperty(
                         String.valueOf(value.apply(cell.getValue()))

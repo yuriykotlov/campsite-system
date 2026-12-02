@@ -130,8 +130,8 @@ public class AppGuests {
             }
         }
 
-        pendingTotalLabel.setText(pendingCount + "pending booking(s) (€" + pendingCost + ")");
-        pastTotalLabel.setText(pastCount + "pending booking(s) (€" + pastCost + ")");
+        pendingTotalLabel.setText(pendingCount + "pending booking(s) total, €" + pendingCost);
+        pastTotalLabel.setText(pastCount + " pending booking(s), total €" + pastCost);
     }
 
     /*
